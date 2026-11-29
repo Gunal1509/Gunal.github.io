@@ -1,27 +1,28 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { RESUME_DATA } from '../data/resumeData';
 import { Trophy, Award, ExternalLink, Code2, CheckCircle2, X } from 'lucide-react';
 
 export const Achievements = () => {
   const [showHackathonModal, setShowHackathonModal] = useState(false);
+
   return (
     <section id="achievements" className="section-wrapper border-top border-eng">
       <div className="container">
         
         <div className="section-tag">
           <Trophy size={13} />
-          Measurable Accomplishments
+          Accomplishments &amp; Accreditations
         </div>
 
         <h2 className="section-heading">
-          Hackathon victories, algorithmic milestones &amp; certifications
+          Measurable achievements &amp; verified certifications
         </h2>
 
         <p className="section-description">
-          Empirical metrics demonstrating competitive programming consistency, high-pressure hackathon problem-solving, and formal technical accreditations.
+          Demonstrated competitive programming problem-solving, high-pressure hackathon victories, and official technical accreditations from academic and industry bodies.
         </p>
 
-        {/* Big Metrics Grid */}
+        {/* Big Metrics Grid (3 Achievements) */}
         <div className="row g-4 mb-5">
           {RESUME_DATA.achievements.map((ach, idx) => (
             <div key={idx} className="col-lg-4 col-md-6">
@@ -49,7 +50,7 @@ export const Achievements = () => {
                   </p>
 
                   {/* Photo for 1st Prize Hackathon */}
-                  {ach.metric === "1st Prize" && (
+                  {ach.hasPhoto && (
                     <div 
                       className="mb-3 position-relative overflow-hidden rounded border border-secondary cursor-pointer"
                       style={{ cursor: 'pointer', height: '140px' }}
@@ -92,7 +93,7 @@ export const Achievements = () => {
           ))}
         </div>
 
-        {/* Certifications Block */}
+        {/* Certifications Block (3 Certifications) */}
         <div className="mt-4">
           <div className="d-flex align-items-center gap-2 mb-4">
             <Award size={18} className="text-white" />
@@ -104,8 +105,13 @@ export const Achievements = () => {
               <div key={idx} className="col-md-4">
                 <div className="eng-card h-100 p-4 d-flex flex-column justify-content-between">
                   <div>
-                    <div className="font-mono text-muted mb-2" style={{ fontSize: '0.72rem' }}>
-                      ISSUED BY: {cert.issuer.toUpperCase()}
+                    <div className="d-flex justify-content-between align-items-center mb-2">
+                      <div className="font-mono text-muted" style={{ fontSize: '0.72rem' }}>
+                        ISSUER: {cert.issuer.toUpperCase()}
+                      </div>
+                      <span className="badge font-mono rounded-pill" style={{ background: 'rgba(255, 255, 255, 0.05)', color: '#d4d4d8', border: '1px solid rgba(255, 255, 255, 0.1)', fontSize: '0.66rem' }}>
+                        {cert.badge}
+                      </span>
                     </div>
                     <h4 className="h6 fw-bold text-white mb-2 leading-snug" style={{ letterSpacing: '-0.015em' }}>
                       {cert.name}
@@ -124,11 +130,11 @@ export const Achievements = () => {
           </div>
         </div>
 
-        {/* How I Build (Engineering Principles directly from resume) */}
+        {/* Engineering Principles */}
         <div className="mt-5 pt-4">
           <div className="d-flex align-items-center gap-2 mb-4">
             <Code2 size={18} className="text-white" />
-            <h3 className="h4 fw-bold text-white mb-0" style={{ letterSpacing: '-0.025em' }}>How I Build — Engineering Principles</h3>
+            <h3 className="h4 fw-bold text-white mb-0" style={{ letterSpacing: '-0.025em' }}>Engineering Principles</h3>
           </div>
 
           <div className="row g-4">
@@ -151,12 +157,19 @@ export const Achievements = () => {
         {/* Full-view Hackathon Award Ceremony Modal */}
         {showHackathonModal && (
           <div className="case-study-modal-backdrop" onClick={() => setShowHackathonModal(false)}>
-            <div className="case-study-modal-content p-4 p-md-5" style={{ maxWidth: '880px' }} onClick={(e) => e.stopPropagation()}>
+            <div 
+              className="case-study-modal-content p-4 p-md-5" 
+              style={{ maxWidth: '880px' }} 
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="hackathon-modal-title"
+              onClick={(e) => e.stopPropagation()}
+            >
               
               <div className="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom border-eng">
                 <div className="d-flex align-items-center gap-2">
                   <Trophy size={18} className="text-white" />
-                  <span className="fw-bold text-white">1st Prize Winner — 24-Hour National-Level Hackathon</span>
+                  <span id="hackathon-modal-title" className="fw-bold text-white">1st Prize Winner — 24-Hour National-Level Hackathon</span>
                   <span className="badge rounded-pill font-mono" style={{ background: 'rgba(255, 255, 255, 0.08)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.16)', fontSize: '0.72rem' }}>
                     AI-BASED SOLUTION
                   </span>
@@ -166,6 +179,7 @@ export const Achievements = () => {
                   type="button" 
                   className="btn-engineering btn-ghost-eng p-1 text-white" 
                   onClick={() => setShowHackathonModal(false)}
+                  title="Close Modal"
                 >
                   <X size={20} />
                 </button>
@@ -184,7 +198,7 @@ export const Achievements = () => {
               </div>
 
               <div className="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-3 mt-3 border-top border-eng font-mono" style={{ fontSize: '0.75rem' }}>
-                <span className="text-secondary">Secured 1st Prize in a 24-hour national-level hackathon by developing an AI-based solution.</span>
+                <span className="text-secondary">Secured 1st Prize in a 24-hour national-level hackathon by developing an AI-based working system.</span>
                 <a 
                   href="./hackathon_winner.jpg" 
                   target="_blank" 

@@ -1,6 +1,4 @@
-import React from 'react';
-import { RESUME_DATA } from '../data/resumeData';
-import { Target, Layers, Cpu, Award, Cloud, Server } from 'lucide-react';
+import { Target, Layers, Cpu, GraduationCap, Server } from 'lucide-react';
 
 export const About = () => {
   return (
@@ -13,165 +11,126 @@ export const About = () => {
         </div>
 
         <h2 className="section-heading">
-          Engineering profile &amp; technical philosophy
+          Engineering profile &amp; academic foundation
         </h2>
 
         <p className="section-description">
-          A focused summary of technical focus, application development capabilities, and core execution principles drawn directly from verified projects, hackathons, and coursework.
+          An overview of my academic credentials, software engineering background, full-stack capabilities, and practical interest in scalable backend systems and artificial intelligence.
         </p>
 
         <div className="row g-4">
           
-          {/* Professional Summary Card */}
+          {/* Card 1: Academic Education & Background */}
           <div className="col-lg-6">
             <div className="eng-card h-100 p-4 d-flex flex-column justify-content-between">
               <div>
                 <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
                   <div className="d-flex align-items-center gap-2">
                     <span className="font-mono text-muted" style={{ fontSize: '0.78rem' }}>// 01</span>
-                    <h3 className="h5 fw-bold mb-0 text-white">Professional Summary</h3>
+                    <h3 className="h5 fw-bold mb-0 text-white">Academic Foundation</h3>
                   </div>
-                  <span className="font-mono text-muted" style={{ fontSize: '0.72rem' }}>GUNAL S // SDE</span>
-                </div>
-
-                <div className="d-flex flex-column flex-sm-row gap-3 align-items-start mb-3">
-                  <img 
-                    src="./profile.jpg" 
-                    alt="Gunal S profile" 
-                    className="rounded object-fit-cover flex-shrink-0"
-                    style={{
-                      width: '90px',
-                      height: '110px',
-                      border: '1px solid rgba(255, 255, 255, 0.2)',
-                      boxShadow: '0 4px 14px rgba(0, 0, 0, 0.8)'
-                    }}
-                    onError={(e) => {
-                      e.currentTarget.src = '/profile.jpg';
-                    }}
-                  />
-                  <p className="text-secondary leading-relaxed mb-0" style={{ fontSize: '0.92rem' }}>
-                    {RESUME_DATA.personal.summary}
-                  </p>
+                  <span className="badge rounded-pill font-mono" style={{ background: 'rgba(255, 255, 255, 0.08)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.16)', fontSize: '0.72rem' }}>
+                    CGPA: 8.82
+                  </span>
                 </div>
 
                 <div className="p-3 rounded mb-3" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)' }}>
-                  <div className="font-mono text-muted mb-1" style={{ fontSize: '0.72rem' }}>PRIMARY MOTIVATION</div>
-                  <div className="text-white" style={{ fontSize: '0.88rem', lineHeight: 1.6 }}>
-                    Committed to building dependable, mathematically verified software and contributing engineering value to modern, product-driven technology teams.
+                  <div className="d-flex align-items-start gap-3">
+                    <div className="p-2 rounded bg-black border border-eng text-white mt-1">
+                      <GraduationCap size={20} />
+                    </div>
+                    <div>
+                      <div className="text-white fw-bold" style={{ fontSize: '1.02rem' }}>
+                        B.Tech in Information Technology
+                      </div>
+                      <div className="text-secondary" style={{ fontSize: '0.88rem' }}>
+                        Sri Manakula Vinayagar Engineering College
+                      </div>
+                      <div className="font-mono text-muted mt-1" style={{ fontSize: '0.76rem' }}>
+                        Puducherry, India · 2023 – 2027 · CGPA: 8.82
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <p className="text-secondary leading-relaxed mb-3" style={{ fontSize: '0.92rem' }}>
+                  Strong foundational coursework in Data Structures &amp; Algorithms, Object-Oriented Programming (Java), Database Management Systems, Software Engineering, and Operating Systems.
+                </p>
+
+                <div className="p-3 rounded" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)' }}>
+                  <div className="font-mono text-muted mb-1" style={{ fontSize: '0.72rem' }}>SECONDARY EDUCATION</div>
+                  <div className="text-white fw-semibold" style={{ fontSize: '0.88rem' }}>
+                    Vivekanandha Higher Secondary School (Class XII)
+                  </div>
+                  <div className="font-mono text-muted" style={{ fontSize: '0.76rem' }}>
+                    Percentage: 92.33% · Distinction in Mathematics &amp; Computer Science
                   </div>
                 </div>
               </div>
 
-              <div className="d-flex flex-wrap gap-2 pt-3 border-top border-eng">
-                <span className="tech-pill">B.Tech IT (GPA: 8.82)</span>
-                <span className="tech-pill">Frontend Developer</span>
-                <span className="tech-pill">Machine Learning Interest</span>
-                <span className="tech-pill">AWS Serverless</span>
-                <span className="tech-pill">Competitive Programmer</span>
+              <div className="d-flex flex-wrap gap-2 pt-3 mt-3 border-top border-eng">
+                <span className="tech-pill">B.Tech IT</span>
+                <span className="tech-pill">CGPA: 8.82</span>
+                <span className="tech-pill">SMVEC</span>
+                <span className="tech-pill">Class XII: 92.33%</span>
               </div>
             </div>
           </div>
 
-          {/* Engineering Interests & Focus */}
+          {/* Card 2: Technical Philosophy & Core Focus */}
           <div className="col-lg-6">
             <div className="eng-card h-100 p-4 d-flex flex-column justify-content-between">
               <div>
-                <div className="d-flex align-items-center gap-2 mb-3">
-                  <span className="font-mono text-muted" style={{ fontSize: '0.78rem' }}>// 02</span>
-                  <h3 className="h5 fw-bold mb-0 text-white">Engineering Interests</h3>
+                <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+                  <div className="d-flex align-items-center gap-2">
+                    <span className="font-mono text-muted" style={{ fontSize: '0.78rem' }}>// 02</span>
+                    <h3 className="h5 fw-bold mb-0 text-white">Technical Focus &amp; Interests</h3>
+                  </div>
+                  <span className="font-mono text-muted" style={{ fontSize: '0.72rem' }}>ENGINEERING ETHOS</span>
                 </div>
+
                 <p className="text-secondary leading-relaxed mb-4" style={{ fontSize: '0.94rem' }}>
-                  Focused on crafting responsive, high-performance frontend interfaces with React, designing cloud serverless systems on AWS, and applying machine learning algorithms to real-world data and safety problems.
+                  My engineering journey focuses on the convergence of robust backend services, fluid modern frontend architectures, and practical artificial intelligence applications:
                 </p>
 
-                <div className="d-flex flex-column gap-2 mb-3">
-                  <div className="d-flex align-items-start gap-3 p-2 rounded" style={{ background: 'rgba(255, 255, 255, 0.02)' }}>
-                    <Layers size={16} className="mt-1 text-white" />
+                <div className="d-flex flex-column gap-3 mb-3">
+                  <div className="d-flex align-items-start gap-3 p-3 rounded" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)' }}>
+                    <Server size={18} className="mt-1 text-white flex-shrink-0" />
                     <div>
-                      <div className="text-white fw-semibold" style={{ fontSize: '0.86rem' }}>Frontend &amp; UI Component Engineering</div>
-                      <div className="text-secondary" style={{ fontSize: '0.78rem' }}>Interactive single-page applications with React 19, custom hooks, real-time telemetry streaming, and clean design systems.</div>
+                      <div className="text-white fw-semibold" style={{ fontSize: '0.9rem' }}>Backend &amp; Distributed Systems</div>
+                      <div className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.55 }}>
+                        Architecting microservices using Spring Boot and FastAPI, implementing transactional integrity with PostgreSQL and MySQL, and building deterministic API pipelines.
+                      </div>
                     </div>
                   </div>
 
-                  <div className="d-flex align-items-start gap-3 p-2 rounded" style={{ background: 'rgba(255, 255, 255, 0.02)' }}>
-                    <Server size={16} className="mt-1 text-white" />
+                  <div className="d-flex align-items-start gap-3 p-3 rounded" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)' }}>
+                    <Layers size={18} className="mt-1 text-white flex-shrink-0" />
                     <div>
-                      <div className="text-white fw-semibold" style={{ fontSize: '0.86rem' }}>Machine Learning &amp; Statistical Models</div>
-                      <div className="text-secondary" style={{ fontSize: '0.78rem' }}>Z-Score anomaly detection (z &gt; 2.5), time-series telemetry analysis, NetworkX graph cycle analytics, and predictive workflows.</div>
+                      <div className="text-white fw-semibold" style={{ fontSize: '0.9rem' }}>Frontend Craft &amp; ReactJS</div>
+                      <div className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.55 }}>
+                        Crafting responsive web applications with ReactJS, semantic HTML, and modern CSS, emphasizing zero cumulative layout shift and tactile micro-interactions.
+                      </div>
                     </div>
                   </div>
 
-                  <div className="d-flex align-items-start gap-3 p-2 rounded" style={{ background: 'rgba(255, 255, 255, 0.02)' }}>
-                    <Cloud size={16} className="mt-1 text-white" />
+                  <div className="d-flex align-items-start gap-3 p-3 rounded" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)' }}>
+                    <Cpu size={18} className="mt-1 text-white flex-shrink-0" />
                     <div>
-                      <div className="text-white fw-semibold" style={{ fontSize: '0.86rem' }}>Cloud-Native Serverless &amp; Data Lakes</div>
-                      <div className="text-secondary" style={{ fontSize: '0.78rem' }}>AWS Lambda Python 3.12, Amazon API Gateway, partitioned S3 lakes, and Amazon Athena SQL analytics.</div>
+                      <div className="text-white fw-semibold" style={{ fontSize: '0.9rem' }}>Applied AI &amp; Machine Learning</div>
+                      <div className="text-secondary" style={{ fontSize: '0.82rem', lineHeight: 1.55 }}>
+                        Developing intelligent solutions like multi-agent verification copilots, supplier risk prediction models, and real-time streaming sentiment analysis pipelines.
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div className="d-flex flex-wrap gap-2 pt-3 border-top border-eng">
-                <span className="tech-pill">React 19 &amp; TypeScript</span>
-                <span className="tech-pill">Machine Learning &amp; Z-Score</span>
-                <span className="tech-pill">AWS Lambda &amp; Athena</span>
-                <span className="tech-pill">FastAPI &amp; Spring Boot</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Core Strengths */}
-          <div className="col-lg-6">
-            <div className="eng-card h-100 p-4">
-              <div className="d-flex align-items-center gap-2 mb-3">
-                <span className="font-mono text-muted" style={{ fontSize: '0.78rem' }}>// 03</span>
-                <h3 className="h5 fw-bold mb-0 text-white">Core Strengths</h3>
-              </div>
-              <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
-                <li className="d-flex gap-2">
-                  <span style={{ color: 'var(--accent-emerald)' }}>✓</span>
-                  <div>
-                    <strong className="text-white" style={{ fontSize: '0.88rem' }}>Deterministic &amp; Safety-First Engineering:</strong>
-                    <div className="text-secondary" style={{ fontSize: '0.82rem' }}>Zero-disbursal guarantees verified by route scanners; pure deterministic computation with LLMs used strictly for narrative explanations.</div>
-                  </div>
-                </li>
-                <li className="d-flex gap-2">
-                  <span style={{ color: 'var(--accent-emerald)' }}>✓</span>
-                  <div>
-                    <strong className="text-white" style={{ fontSize: '0.88rem' }}>Algorithmic &amp; Problem Solving Depth:</strong>
-                    <div className="text-secondary" style={{ fontSize: '0.82rem' }}>100+ LeetCode problems solved; active on Codeforces with a focus on data structures, graph theory, and time-space efficiency.</div>
-                  </div>
-                </li>
-                <li className="d-flex gap-2">
-                  <span style={{ color: 'var(--accent-emerald)' }}>✓</span>
-                  <div>
-                    <strong className="text-white" style={{ fontSize: '0.88rem' }}>High-Pressure Execution:</strong>
-                    <div className="text-secondary" style={{ fontSize: '0.82rem' }}>1st prize winner in a 24-hour national-level hackathon building an AI-based working system under hard deadlines.</div>
-                  </div>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Current Direction */}
-          <div className="col-lg-6">
-            <div className="eng-card h-100 p-4">
-              <div className="d-flex align-items-center gap-2 mb-3">
-                <span className="font-mono text-muted" style={{ fontSize: '0.78rem' }}>// 04</span>
-                <h3 className="h5 fw-bold mb-0 text-white">Current Direction</h3>
-              </div>
-              <p className="text-secondary leading-relaxed mb-4" style={{ fontSize: '0.94rem' }}>
-                Pursuing B.Tech in Information Technology (graduating 2027) while actively crafting modern frontend web applications, cloud serverless systems, and exploring applied machine learning.
-              </p>
-
-              <div className="p-3 rounded" style={{ background: 'rgba(255, 255, 255, 0.03)', border: '1px solid rgba(255, 255, 255, 0.12)' }}>
-                <div className="d-flex align-items-center gap-2 font-mono text-white mb-1" style={{ fontSize: '0.8rem' }}>
-                  <Award size={15} style={{ color: '#ffffff' }} />
-                  <span>TARGET ROLES</span>
-                </div>
-                <div className="text-secondary" style={{ fontSize: '0.84rem' }}>
-                  Frontend Developer, Software Development Engineer (SDE), Full-Stack Engineer, Machine Learning &amp; Cloud.
-                </div>
+                <span className="tech-pill">Software Engineering</span>
+                <span className="tech-pill">Full-Stack Development</span>
+                <span className="tech-pill">Applied AI</span>
+                <span className="tech-pill">Microservices</span>
               </div>
             </div>
           </div>

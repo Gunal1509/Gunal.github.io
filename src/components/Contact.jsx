@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { RESUME_DATA } from '../data/resumeData';
 import { Mail, Phone, MapPin, Send, CheckCircle2, FileText, ArrowUpRight, Copy, Check } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
@@ -6,15 +6,25 @@ import { FaGithub, FaLinkedin } from 'react-icons/fa';
 export const Contact = () => {
   const [copied, setCopied] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(RESUME_DATA.personal.email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   const handlePrintResume = () => {
     window.print();
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormSubmitted(true);
   };
 
   return (
@@ -28,13 +38,13 @@ export const Contact = () => {
               <div className="col-lg-8">
                 <div className="d-flex align-items-center gap-2 mb-2 font-mono text-muted" style={{ fontSize: '0.8rem' }}>
                   <FileText size={16} className="text-white" />
-                  <span className="text-white fw-semibold">OFFICIAL RESUME DOSSIER // GUNAL S</span>
+                  <span className="text-white fw-semibold">OFFICIAL RESUME DOSSIER // {RESUME_DATA.personal.name.toUpperCase()}</span>
                 </div>
                 <h3 className="h3 fw-bold text-white mb-2" style={{ letterSpacing: '-0.03em' }}>
-                  Ready to review or share the comprehensive profile?
+                  Ready to review or share my technical profile?
                 </h3>
                 <p className="text-secondary mb-0 leading-relaxed" style={{ fontSize: '0.94rem' }}>
-                  Complete single-page engineering documentation containing verified credentials, technical proficiencies, project architecture scopes, and contact references.
+                  Complete engineering dossier containing verified academic credentials, categorized technical proficiencies, project architecture teardowns, and professional contact references.
                 </p>
               </div>
 
@@ -60,10 +70,10 @@ export const Contact = () => {
           </div>
         </div>
 
-        {/* /LET'S_BUILD Terminal / Contact Section */}
+        {/* Contact Section Header */}
         <div className="section-tag">
           <Send size={13} />
-          /OPEN_TO_BUILD
+          Get In Touch
         </div>
 
         <h2 className="section-heading">
@@ -71,7 +81,7 @@ export const Contact = () => {
         </h2>
 
         <p className="section-description">
-          Open to software engineering roles, technical internships, and collaborative development. Reach out directly via email or professional networks.
+          Open to software engineering roles, full-stack development, and technical collaboration. Reach out directly via email, professional channels, or the transmission terminal below.
         </p>
 
         <div className="row g-4">
@@ -83,7 +93,7 @@ export const Contact = () => {
               {/* Email */}
               <div className="eng-card p-3 d-flex align-items-center justify-content-between">
                 <div className="d-flex align-items-center gap-3">
-                  <div className="p-2 rounded bg-black border border-secondary" style={{ color: '#ffffff' }}>
+                  <div className="p-2 rounded bg-black border border-eng" style={{ color: '#ffffff' }}>
                     <Mail size={18} />
                   </div>
                   <div>
@@ -98,6 +108,7 @@ export const Contact = () => {
                   onClick={handleCopyEmail}
                   className="btn-engineering btn-ghost-eng p-2"
                   title="Copy Email"
+                  aria-label="Copy Email"
                 >
                   {copied ? <Check size={16} style={{ color: 'var(--accent-emerald)' }} /> : <Copy size={16} />}
                 </button>
@@ -106,7 +117,7 @@ export const Contact = () => {
               {/* Phone */}
               <div className="eng-card p-3 d-flex align-items-center justify-content-between">
                 <div className="d-flex align-items-center gap-3">
-                  <div className="p-2 rounded bg-black border border-secondary" style={{ color: '#ffffff' }}>
+                  <div className="p-2 rounded bg-black border border-eng" style={{ color: '#ffffff' }}>
                     <Phone size={18} />
                   </div>
                   <div>
@@ -122,11 +133,11 @@ export const Contact = () => {
               {/* Location */}
               <div className="eng-card p-3 d-flex align-items-center justify-content-between">
                 <div className="d-flex align-items-center gap-3">
-                  <div className="p-2 rounded bg-black border border-secondary" style={{ color: '#ffffff' }}>
+                  <div className="p-2 rounded bg-black border border-eng" style={{ color: '#ffffff' }}>
                     <MapPin size={18} />
                   </div>
                   <div>
-                    <div className="font-mono text-muted" style={{ fontSize: '0.72rem' }}>GEOGRAPHIC LOCATION</div>
+                    <div className="font-mono text-muted" style={{ fontSize: '0.72rem' }}>LOCATION</div>
                     <div className="text-white fw-semibold" style={{ fontSize: '0.9rem' }}>
                       {RESUME_DATA.personal.location}
                     </div>
@@ -197,7 +208,7 @@ export const Contact = () => {
               <div>
                 <div className="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom border-eng">
                   <div className="font-mono text-white fw-semibold" style={{ fontSize: '0.82rem' }}>
-                    TERMINAL // TRANSMIT_MESSAGE.SH
+                    TERMINAL // SEND_TRANSMISSION.SH
                   </div>
                   <span className="font-mono text-muted" style={{ fontSize: '0.72rem' }}>
                     DIRECT TRANSMISSION
@@ -209,78 +220,90 @@ export const Contact = () => {
                     <CheckCircle2 size={48} className="mb-3" style={{ color: 'var(--accent-emerald)' }} />
                     <h4 className="h5 fw-bold text-white mb-2">Message Prepared Successfully</h4>
                     <p className="text-secondary mb-4" style={{ fontSize: '0.88rem' }}>
-                      Thank you for connecting. An email draft has been generated for direct correspondence.
+                      Thank you for reaching out, {formData.name || 'Engineer'}. Your message has been recorded and an email draft can be dispatched directly to {RESUME_DATA.personal.email}.
                     </p>
                     <button 
                       type="button" 
-                      onClick={() => setFormSubmitted(false)}
+                      onClick={() => {
+                        setFormSubmitted(false);
+                        setFormData({ name: '', email: '', message: '' });
+                      }}
                       className="btn-engineering btn-secondary-eng"
                     >
-                      Reset Terminal
+                      Reset Form
                     </button>
                   </div>
                 ) : (
-                  <form 
-                    onSubmit={(e) => {
-                      e.preventDefault();
-                      setFormSubmitted(true);
-                    }}
-                    className="d-flex flex-column gap-3"
-                  >
+                  <form onSubmit={handleSubmit} className="d-flex flex-column gap-3">
                     <div>
-                      <label className="font-mono text-muted mb-1 d-block" style={{ fontSize: '0.75rem' }}>
+                      <label htmlFor="contact-name" className="font-mono text-muted mb-1 d-block" style={{ fontSize: '0.75rem' }}>
                         YOUR_NAME / SENDER
                       </label>
                       <input 
+                        id="contact-name"
                         type="text" 
                         required
+                        value={formData.name}
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="form-control"
-                        placeholder="e.g. Technical Recruiter / Engineering Lead"
+                        placeholder="e.g. Hiring Manager / Engineering Lead"
                         style={{
-                          background: '#050505',
-                          borderColor: 'var(--border-subtle)',
-                          color: '#ffffff',
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: '0.88rem'
-                        }}
-                      />
-                    </div>
-
-                    <div>
-                      <label className="font-mono text-muted mb-1 d-block" style={{ fontSize: '0.75rem' }}>
-                        SENDER_EMAIL_ADDRESS
-                      </label>
-                      <input 
-                        type="email" 
-                        required
-                        className="form-control"
-                        placeholder="e.g. engineering@productcompany.com"
-                        style={{
-                          background: '#050505',
-                          borderColor: 'var(--border-subtle)',
-                          color: '#ffffff',
-                          fontFamily: 'var(--font-sans)',
-                          fontSize: '0.88rem'
-                        }}
-                      />
-                    </div>
-
-                    <div>
-                      <label className="font-mono text-muted mb-1 d-block" style={{ fontSize: '0.75rem' }}>
-                        PROJECT_SCOPE_OR_ROLE_PROPOSAL
-                      </label>
-                      <textarea 
-                        rows="4" 
-                        required
-                        className="form-control"
-                        placeholder="Detail the technical opportunity, project architecture scope, or role specifications..."
-                        style={{
-                          background: '#050505',
+                          background: '#050507',
                           borderColor: 'var(--border-subtle)',
                           color: '#ffffff',
                           fontFamily: 'var(--font-sans)',
                           fontSize: '0.88rem',
-                          resize: 'none'
+                          borderRadius: 'var(--radius-sm)',
+                          padding: '10px 14px'
+                        }}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-email" className="font-mono text-muted mb-1 d-block" style={{ fontSize: '0.75rem' }}>
+                        SENDER_EMAIL_ADDRESS
+                      </label>
+                      <input 
+                        id="contact-email"
+                        type="email" 
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        className="form-control"
+                        placeholder="e.g. lead@technologycompany.com"
+                        style={{
+                          background: '#050507',
+                          borderColor: 'var(--border-subtle)',
+                          color: '#ffffff',
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: '0.88rem',
+                          borderRadius: 'var(--radius-sm)',
+                          padding: '10px 14px'
+                        }}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="contact-message" className="font-mono text-muted mb-1 d-block" style={{ fontSize: '0.75rem' }}>
+                        PROJECT_SCOPE_OR_ROLE_PROPOSAL
+                      </label>
+                      <textarea 
+                        id="contact-message"
+                        rows="4" 
+                        required
+                        value={formData.message}
+                        onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                        className="form-control"
+                        placeholder="Detail the technical opportunity, project architecture scope, or role specifications..."
+                        style={{
+                          background: '#050507',
+                          borderColor: 'var(--border-subtle)',
+                          color: '#ffffff',
+                          fontFamily: 'var(--font-sans)',
+                          fontSize: '0.88rem',
+                          resize: 'none',
+                          borderRadius: 'var(--radius-sm)',
+                          padding: '10px 14px'
                         }}
                       ></textarea>
                     </div>
@@ -315,8 +338,8 @@ export const Contact = () => {
           </div>
 
           <div className="d-flex align-items-center gap-4 font-mono text-muted" style={{ fontSize: '0.75rem' }}>
-            <span>DESIGN: PURE BLACK ARCHITECTURE</span>
-            <span>STACK: REACT + BOOTSTRAP + CSS</span>
+            <span>DESIGN: OBSIDIAN LUMINESCENCE</span>
+            <span>STACK: REACT + THREE.JS + BOOTSTRAP</span>
           </div>
         </div>
 

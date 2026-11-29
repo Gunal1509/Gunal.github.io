@@ -1,17 +1,18 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { RESUME_DATA } from '../data/resumeData';
 import { Briefcase, Calendar, MapPin, CheckCircle, GraduationCap, X, FileText } from 'lucide-react';
 
 export const Experience = () => {
   const [showLetterModal, setShowLetterModal] = useState(false);
+
   return (
     <section id="experience" className="section-wrapper border-top border-eng">
       <div className="container">
         
-        {/* Experience Header */}
+        {/* Section Header */}
         <div className="section-tag">
           <Briefcase size={13} />
-          Professional History
+          Professional Experience
         </div>
 
         <h2 className="section-heading">
@@ -19,126 +20,131 @@ export const Experience = () => {
         </h2>
 
         <p className="section-description">
-          Verified internships and real-world engineering responsibilities delivering responsive frontends, robust REST APIs, and database connectivity.
+          Verified internships and production engineering responsibilities delivering responsive frontends, REST APIs, and database integration in an agile environment.
         </p>
 
-        {/* Experience Card */}
+        {/* Experience Timeline */}
         <div className="row g-4 mb-5">
           {RESUME_DATA.experience.map((exp) => (
             <div key={exp.id} className="col-12">
-              <div className="eng-card eng-card-highlight p-4 p-md-5">
+              <div className="experience-timeline">
+                <div className="timeline-dot" aria-hidden="true"></div>
                 
-                <div className="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-3 pb-3 border-bottom border-eng">
-                  <div>
-                    <div className="d-flex align-items-center gap-2 mb-1">
-                      <span className="font-mono text-muted" style={{ fontSize: '0.8rem' }}>// INTERNSHIP EXPERIENCE</span>
-                      <span className="badge rounded-pill font-mono" style={{ background: 'rgba(16, 185, 129, 0.08)', color: 'var(--accent-emerald)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '0.7rem' }}>
-                        VERIFIED ROLE
-                      </span>
-                    </div>
-                    <h3 className="h3 fw-bold text-white mb-1" style={{ letterSpacing: '-0.03em' }}>
-                      {exp.role} <span className="text-secondary fw-normal">at</span> {exp.company}
-                    </h3>
-                  </div>
-
-                  <div className="d-flex flex-column align-items-md-end font-mono" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                    <div className="d-flex align-items-center gap-2">
-                      <Calendar size={14} className="text-white" />
-                      <span className="text-white">{exp.period}</span>
-                    </div>
-                    <div className="d-flex align-items-center gap-2 mt-1 text-muted">
-                      <MapPin size={14} />
-                      <span>{exp.location}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Responsibilities */}
-                <div className="row g-4 mb-4">
-                  <div className="col-lg-8">
-                    <div className="font-mono text-muted mb-3" style={{ fontSize: '0.74rem' }}>
-                      ENGINEERING CONTRIBUTIONS &amp; RESPONSIBILITIES
-                    </div>
-                    <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
-                      {exp.responsibilities.map((resp, idx) => (
-                        <li key={idx} className="d-flex align-items-start gap-3 text-secondary" style={{ fontSize: '0.92rem' }}>
-                          <CheckCircle size={16} className="mt-1 flex-shrink-0 text-white" />
-                          <span className="leading-relaxed">{resp}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="col-lg-4">
-                    <div className="p-3 rounded h-100" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)' }}>
-                      <div className="font-mono text-muted mb-2" style={{ fontSize: '0.74rem' }}>
-                        OUTCOME &amp; IMPACT
+                <div className="eng-card eng-card-highlight p-4 p-md-5">
+                  
+                  {/* Card Header */}
+                  <div className="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4 pb-3 border-bottom border-eng">
+                    <div>
+                      <div className="d-flex align-items-center gap-2 mb-1">
+                        <span className="font-mono text-muted" style={{ fontSize: '0.8rem' }}>// INTERNSHIP EXPERIENCE</span>
+                        <span className="badge rounded-pill font-mono" style={{ background: 'rgba(16, 185, 129, 0.08)', color: 'var(--accent-emerald)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '0.7rem' }}>
+                          VERIFIED ROLE
+                        </span>
                       </div>
-                      <p className="text-secondary mb-3 leading-relaxed" style={{ fontSize: '0.85rem' }}>
-                        {exp.outcome}
-                      </p>
-                      
-                      <div className="font-mono text-muted mb-2" style={{ fontSize: '0.74rem' }}>
-                        STACK UTILIZED
+                      <h3 className="h3 fw-bold text-white mb-1" style={{ letterSpacing: '-0.03em' }}>
+                        {exp.role} <span className="text-secondary fw-normal">at</span> {exp.company}
+                      </h3>
+                    </div>
+
+                    <div className="d-flex flex-column align-items-md-end font-mono" style={{ fontSize: '0.82rem', color: 'var(--text-secondary)' }}>
+                      <div className="d-flex align-items-center gap-2">
+                        <Calendar size={14} className="text-white" />
+                        <span className="text-white fw-medium">{exp.period}</span>
                       </div>
-                      <div className="d-flex flex-wrap gap-1 mb-3">
-                        {exp.technologies.map((t) => (
-                          <span key={t} className="tech-pill">{t}</span>
+                      <div className="d-flex align-items-center gap-2 mt-1 text-muted" style={{ fontSize: '0.78rem' }}>
+                        <MapPin size={13} />
+                        <span>{exp.location}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Responsibilities & Impact */}
+                  <div className="row g-4 mb-4">
+                    <div className="col-lg-8">
+                      <div className="font-mono text-muted mb-3" style={{ fontSize: '0.74rem' }}>
+                        ENGINEERING CONTRIBUTIONS &amp; RESPONSIBILITIES
+                      </div>
+                      <ul className="list-unstyled d-flex flex-column gap-3 mb-0">
+                        {exp.responsibilities.map((resp, idx) => (
+                          <li key={idx} className="d-flex align-items-start gap-3 text-secondary" style={{ fontSize: '0.92rem' }}>
+                            <CheckCircle size={16} className="mt-1 flex-shrink-0 text-white" />
+                            <span className="leading-relaxed">{resp}</span>
+                          </li>
                         ))}
-                      </div>
+                      </ul>
+                    </div>
 
-                      {exp.verificationRef && (
-                        <div className="pt-2 border-top border-eng">
-                          <div className="font-mono text-muted mb-1" style={{ fontSize: '0.7rem' }}>
-                            OFFICIAL VERIFICATION
-                          </div>
-                          <div className="font-mono mb-1 text-white fw-semibold" style={{ fontSize: '0.75rem' }}>
-                            REF: {exp.verificationRef}
-                          </div>
-                          
-                          {/* Experience Letter Thumbnail Preview */}
-                          <div 
-                            className="mt-2 mb-2 position-relative overflow-hidden rounded border border-secondary cursor-pointer"
-                            style={{ cursor: 'pointer', maxHeight: '110px' }}
-                            onClick={() => setShowLetterModal(true)}
-                            title="Click to view full Experience Letter"
-                          >
-                            <img 
-                              src="./experience_letter.jpg" 
-                              alt="Uptoskills Experience Letter" 
-                              className="w-100 object-fit-cover"
-                              style={{ height: '110px', filter: 'brightness(0.92)' }}
-                              onError={(e) => {
-                                e.currentTarget.src = '/experience_letter.jpg';
-                              }}
-                            />
-                            <div className="position-absolute bottom-0 inset-x-0 p-1 bg-black bg-opacity-80 text-center font-mono text-white" style={{ fontSize: '0.68rem' }}>
-                              CLICK TO VIEW LETTER
+                    <div className="col-lg-4">
+                      <div className="p-3 rounded h-100" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)' }}>
+                        <div className="font-mono text-muted mb-2" style={{ fontSize: '0.74rem' }}>
+                          OUTCOME &amp; IMPACT
+                        </div>
+                        <p className="text-secondary mb-3 leading-relaxed" style={{ fontSize: '0.85rem' }}>
+                          {exp.outcome}
+                        </p>
+                        
+                        <div className="font-mono text-muted mb-2" style={{ fontSize: '0.74rem' }}>
+                          STACK APPLIED
+                        </div>
+                        <div className="d-flex flex-wrap gap-1 mb-3">
+                          {exp.technologies.map((t) => (
+                            <span key={t} className="tech-pill">{t}</span>
+                          ))}
+                        </div>
+
+                        {exp.verificationRef && (
+                          <div className="pt-2 border-top border-eng">
+                            <div className="font-mono text-muted mb-1" style={{ fontSize: '0.7rem' }}>
+                              OFFICIAL VERIFICATION
+                            </div>
+                            <div className="font-mono mb-1 text-white fw-semibold" style={{ fontSize: '0.75rem' }}>
+                              REF: {exp.verificationRef}
+                            </div>
+                            
+                            {/* Experience Letter Thumbnail Preview */}
+                            <div 
+                              className="mt-2 mb-2 position-relative overflow-hidden rounded border border-secondary cursor-pointer"
+                              style={{ cursor: 'pointer', maxHeight: '115px' }}
+                              onClick={() => setShowLetterModal(true)}
+                              title="Click to view full Experience Letter"
+                            >
+                              <img 
+                                src="./experience_letter.jpg" 
+                                alt="Uptoskills Experience Letter" 
+                                className="w-100 object-fit-cover"
+                                style={{ height: '115px', filter: 'brightness(0.92)' }}
+                                onError={(e) => {
+                                  e.currentTarget.src = '/experience_letter.jpg';
+                                }}
+                              />
+                              <div className="position-absolute bottom-0 inset-x-0 p-1 bg-black bg-opacity-80 text-center font-mono text-white" style={{ fontSize: '0.68rem' }}>
+                                VIEW OFFICIAL CERTIFICATE
+                              </div>
+                            </div>
+
+                            <div className="text-secondary font-mono mt-1" style={{ fontSize: '0.7rem' }}>
+                              Signatory: {exp.signatory}
+                            </div>
+                            <div className="text-muted font-mono" style={{ fontSize: '0.68rem' }}>
+                              Verify: {exp.verificationContact}
                             </div>
                           </div>
-
-                          <div className="text-secondary font-mono mt-1" style={{ fontSize: '0.7rem' }}>
-                            Signatory: {exp.signatory}
-                          </div>
-                          <div className="text-muted font-mono" style={{ fontSize: '0.68rem' }}>
-                            Verify: {exp.verificationContact}
-                          </div>
-                        </div>
-                      )}
+                        )}
+                      </div>
                     </div>
                   </div>
-                </div>
 
+                </div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Education Section */}
-        <div id="education" className="pt-4">
+        {/* Education Timeline Block */}
+        <div id="education" className="pt-3">
           <div className="d-flex align-items-center gap-2 mb-4">
             <GraduationCap size={18} className="text-white" />
-            <h3 className="h4 fw-bold text-white mb-0" style={{ letterSpacing: '-0.025em' }}>Academic Education</h3>
+            <h3 className="h4 fw-bold text-white mb-0" style={{ letterSpacing: '-0.025em' }}>Academic Milestones</h3>
           </div>
 
           <div className="row g-4">
@@ -173,12 +179,19 @@ export const Experience = () => {
         {/* Full-view Experience Letter Modal */}
         {showLetterModal && (
           <div className="case-study-modal-backdrop" onClick={() => setShowLetterModal(false)}>
-            <div className="case-study-modal-content p-4 p-md-5" style={{ maxWidth: '720px' }} onClick={(e) => e.stopPropagation()}>
+            <div 
+              className="case-study-modal-content p-4 p-md-5" 
+              style={{ maxWidth: '720px' }} 
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="experience-modal-title"
+              onClick={(e) => e.stopPropagation()}
+            >
               
               <div className="d-flex justify-content-between align-items-center pb-3 mb-3 border-bottom border-eng">
                 <div className="d-flex align-items-center gap-2">
                   <FileText size={18} className="text-white" />
-                  <span className="fw-bold text-white">Uptoskills Experience Letter</span>
+                  <span id="experience-modal-title" className="fw-bold text-white">UptoSkill Experience Letter</span>
                   <span className="badge rounded-pill font-mono" style={{ background: 'rgba(255, 255, 255, 0.08)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.16)', fontSize: '0.72rem' }}>
                     REF: US-EXP-2026-H2543AA
                   </span>
@@ -188,6 +201,7 @@ export const Experience = () => {
                   type="button" 
                   className="btn-engineering btn-ghost-eng p-1 text-white" 
                   onClick={() => setShowLetterModal(false)}
+                  title="Close Certificate"
                 >
                   <X size={20} />
                 </button>
@@ -196,7 +210,7 @@ export const Experience = () => {
               <div className="text-center p-2 rounded bg-black overflow-hidden shadow">
                 <img 
                   src="./experience_letter.jpg" 
-                  alt="Official Uptoskills Experience Letter" 
+                  alt="Official UptoSkill Experience Letter" 
                   className="img-fluid rounded"
                   style={{ maxHeight: '72vh', objectFit: 'contain' }}
                   onError={(e) => {
@@ -206,7 +220,7 @@ export const Experience = () => {
               </div>
 
               <div className="d-flex justify-content-between align-items-center pt-3 mt-3 border-top border-eng font-mono" style={{ fontSize: '0.75rem' }}>
-                <span className="text-muted">Domain: Web Development (16 March 2026 – 16 June 2026)</span>
+                <span className="text-muted">Domain: Web Development (March 2026 – June 2026)</span>
                 <a 
                   href="./experience_letter.jpg" 
                   target="_blank" 
@@ -214,7 +228,7 @@ export const Experience = () => {
                   className="btn-engineering btn-secondary-eng py-1 px-3"
                   style={{ fontSize: '0.75rem' }}
                 >
-                  Open Original
+                  Open Original Document
                 </a>
               </div>
 
