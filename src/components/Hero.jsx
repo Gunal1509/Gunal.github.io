@@ -1,11 +1,41 @@
 import { useState } from 'react';
 import { RESUME_DATA } from '../data/resumeData';
-import { Hero3D } from './Hero3D';
-import { ArrowUpRight, FileDown, Copy, Check, Sparkles, Terminal, Code2 } from 'lucide-react';
+import { ArrowUpRight, FileDown, Copy, Check, Sparkles, Code2, Layers, Server, Brain } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
 export const Hero = () => {
   const [copied, setCopied] = useState(false);
+  const [activeTrack, setActiveTrack] = useState(0);
+
+  const learningTracks = [
+    {
+      id: "frontend",
+      title: "Frontend Engineering",
+      subtitle: "React 19, TypeScript & High-Performance UI",
+      status: "DEEPENING",
+      icon: Layers,
+      description: "Advanced React concurrent features, modular component architecture, responsive design systems, and state management.",
+      topics: ["React 19 & Hooks", "TypeScript Type Systems", "Responsive CSS & Bootstrap", "State Optimization"]
+    },
+    {
+      id: "springboot",
+      title: "Spring Boot & Java Backend",
+      subtitle: "Enterprise Microservices & REST Architectures",
+      status: "IN PROGRESS",
+      icon: Server,
+      description: "Building production-grade backend services with Spring Boot 3.x, Spring Security, REST APIs, and relational persistence.",
+      topics: ["Spring Boot 3.x REST APIs", "Spring Security & JWT", "Hibernate & JPA", "PostgreSQL ACID"]
+    },
+    {
+      id: "machinelearning",
+      title: "Machine Learning & AI",
+      subtitle: "Statistical Models & Predictive Telemetry",
+      status: "ACTIVE STUDY",
+      icon: Brain,
+      description: "Studying statistical ML models, real-time Z-Score anomaly detection, time-series forecasting, and telemetry pipelines.",
+      topics: ["Z-Score Statistical ML", "Anomaly Detection", "Scikit-Learn & Python", "Telemetry Modeling"]
+    }
+  ];
 
   const handleCopyEmail = () => {
     navigator.clipboard.writeText(RESUME_DATA.personal.email);
@@ -174,26 +204,94 @@ export const Hero = () => {
 
           </div>
 
-          {/* Right Column: 3D Engineering Centerpiece & Quantitative Highlights */}
+          {/* Right Column: Active Learning Tracks & Benchmark Highlights */}
           <div className="col-lg-5">
             <div className="eng-card eng-card-highlight p-3 p-md-4">
               
-              {/* Header */}
-              <div className="d-flex justify-content-between align-items-center pb-2 mb-2 border-bottom border-eng">
+              <div className="d-flex justify-content-between align-items-center pb-2 mb-3 border-bottom border-eng">
                 <div className="d-flex align-items-center gap-2 font-mono" style={{ fontSize: '0.78rem', color: '#ffffff' }}>
-                  <Terminal size={14} />
-                  <span>QUANTUM_CORE // PRISMATIC_KNOT</span>
+                  <Sparkles size={14} style={{ color: '#ffffff' }} />
+                  <span>ACTIVE_LEARNING // 2026_FOCUS</span>
                 </div>
-                <span className="badge rounded-pill font-mono" style={{ background: 'rgba(16, 185, 129, 0.08)', color: 'var(--accent-emerald)', border: '1px solid rgba(16, 185, 129, 0.25)', fontSize: '0.68rem' }}>
-                  DRAG TO ROTATE
+                <span className="badge rounded-pill font-mono" style={{ background: 'rgba(255, 255, 255, 0.08)', color: '#ffffff', border: '1px solid rgba(255, 255, 255, 0.16)', fontSize: '0.68rem' }}>
+                  CONTINUOUS STUDY
                 </span>
               </div>
 
-              {/* Three.js Interactive 3D Canvas */}
-              <Hero3D />
+              <p className="text-secondary mb-3" style={{ fontSize: '0.82rem', lineHeight: 1.6 }}>
+                Actively strengthening core competencies across modern frontend engineering, enterprise Spring Boot architectures, and practical machine learning applications.
+              </p>
+
+              <div className="d-flex flex-column gap-2 mb-3">
+                {learningTracks.map((track, idx) => {
+                  const isCurrent = activeTrack === idx;
+                  const IconComp = track.icon;
+                  return (
+                    <div 
+                      key={track.id}
+                      onClick={() => setActiveTrack(idx)}
+                      className="p-3 rounded transition-fast cursor-pointer"
+                      style={{
+                        background: isCurrent ? 'rgba(255, 255, 255, 0.07)' : 'rgba(255, 255, 255, 0.02)',
+                        border: isCurrent ? '1px solid rgba(255, 255, 255, 0.32)' : '1px solid var(--border-subtle)',
+                        cursor: 'pointer'
+                      }}
+                    >
+                      <div className="d-flex align-items-center justify-content-between mb-1">
+                        <div className="d-flex align-items-center gap-2">
+                          <div 
+                            className="p-1 rounded d-flex align-items-center justify-content-center"
+                            style={{ 
+                              background: isCurrent ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.05)',
+                              color: '#ffffff' 
+                            }}
+                          >
+                            <IconComp size={14} />
+                          </div>
+                          <div>
+                            <span className="fw-semibold text-white d-block" style={{ fontSize: '0.86rem' }}>
+                              {track.title}
+                            </span>
+                          </div>
+                        </div>
+                        <span className="badge rounded-pill font-mono" style={{ 
+                          background: isCurrent ? 'rgba(255, 255, 255, 0.14)' : 'rgba(255, 255, 255, 0.04)', 
+                          color: isCurrent ? '#ffffff' : 'var(--text-muted)',
+                          border: isCurrent ? '1px solid rgba(255, 255, 255, 0.28)' : '1px solid var(--border-subtle)',
+                          fontSize: '0.66rem' 
+                        }}>
+                          {track.status}
+                        </span>
+                      </div>
+
+                      <p className="text-secondary mb-2" style={{ fontSize: '0.78rem', lineHeight: 1.5 }}>
+                        {track.description}
+                      </p>
+
+                      <div className="d-flex flex-wrap gap-1">
+                        {track.topics.map((tp) => (
+                          <span 
+                            key={tp} 
+                            className="badge font-mono" 
+                            style={{ 
+                              background: 'rgba(255, 255, 255, 0.035)', 
+                              color: isCurrent ? '#ffffff' : 'var(--text-secondary)',
+                              border: '1px solid rgba(255, 255, 255, 0.1)',
+                              fontSize: '0.66rem',
+                              fontWeight: 400
+                            }}
+                          >
+                            {tp}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
 
               {/* Benchmarks Grid */}
-              <div className="row g-2 mt-2 pt-2 border-top border-eng font-mono">
+              <div className="row g-2 pt-2 border-top border-eng font-mono">
                 <div className="col-4">
                   <div className="p-2 rounded text-center" style={{ background: 'rgba(255, 255, 255, 0.02)', border: '1px solid var(--border-subtle)' }}>
                     <div className="text-white fw-bold" style={{ fontSize: '1rem' }}>8.82</div>
