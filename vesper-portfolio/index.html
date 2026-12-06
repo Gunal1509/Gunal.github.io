@@ -2183,6 +2183,40 @@
           </div>
         </div>
       </div>
+
+      <!-- Project 6: CrowdSafe -->
+      <div class="studio-card project-card reveal-on-scroll" style="--delay: 0.2s;">
+        <div class="project-image-wrapper">
+          <img src="./assets/crowdsafe.jpg" alt="CrowdSafe Campus Crowd Flow &amp; Safety Prediction Architecture" class="project-image" loading="lazy">
+          <div class="project-image-overlay"></div>
+        </div>
+        <div class="project-card-body">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+            <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted);">06 / SERVERLESS &bull; AWS CLOUD</span>
+            <span class="tech-chip">Lambda + Athena + Z-Score</span>
+          </div>
+          <h3 style="font-size: 1.35rem; font-weight: 600; color: #fff; margin-bottom: 8px;">CrowdSafe</h3>
+          <p style="font-size: 0.88rem; color: #a1a1aa; line-height: 1.55; margin-bottom: 14px;">
+            Serverless campus crowd-monitoring &amp; safety prediction system using React, Vite, Recharts, and Axios with role-based access control (Administrator, Event Organizer, Security Team) and 5-second live polling across gates, events, and safety alerts.
+          </p>
+          <p style="font-size: 0.81rem; color: #8c8c96; line-height: 1.5; margin-bottom: 18px;">
+            Architected a 5-endpoint CORS-enabled REST backend on AWS API Gateway &amp; Lambda (Python 3.12), backed by a 5,760-row dataset (30 days &times; 8 gates) in SSE-S3 (AES-256) buckets, cataloged via AWS Glue, queried with Athena SQL, evaluated with a Z-score anomaly detector (z &gt; 2.5), and monitored via least-privilege IAM, CloudWatch alarms, and SNS email alerts.
+          </p>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px;">
+            <span class="tech-chip">React + Vite</span>
+            <span class="tech-chip">Recharts &bull; Axios</span>
+            <span class="tech-chip">Python 3.12</span>
+            <span class="tech-chip">AWS Lambda &amp; API Gateway</span>
+            <span class="tech-chip">S3 &bull; Glue &bull; Athena</span>
+            <span class="tech-chip">CloudWatch &bull; SNS</span>
+          </div>
+          <div style="display: flex; gap: 12px; margin-top: auto;">
+            <a href="https://github.com/Gunal1509" target="_blank" rel="noreferrer" class="btn btn-ghost" style="height: 36px; padding: 0 16px; font-size: 12.5px;">
+              GitHub Repository
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2259,10 +2293,10 @@
         <div style="display: flex; flex-direction: column; gap: 16px;">
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: #fff; font-weight: 500; margin-bottom: 4px;">
-              <span>AWS Basics</span>
-              <span class="tech-chip">Cloud / Compute &bull; S3</span>
+              <span>AWS Basics &amp; Serverless</span>
+              <span class="tech-chip">Lambda &bull; S3 &bull; Athena</span>
             </div>
-            <p style="font-size: 0.8rem; color: #a1a1aa;">Cloud hosting fundamentals, Amazon EC2 virtual instances, Amazon S3 object buckets for asset storage, and IAM security access roles.</p>
+            <p style="font-size: 0.8rem; color: #a1a1aa;">Serverless architectures with AWS Lambda, API Gateway, SSE-S3 encrypted buckets, AWS Glue, Amazon Athena SQL, CloudWatch alarms, SNS, EC2, and least-privilege IAM roles.</p>
           </div>
           <div>
             <div style="display: flex; justify-content: space-between; font-size: 0.9rem; color: #fff; font-weight: 500; margin-bottom: 4px;">
